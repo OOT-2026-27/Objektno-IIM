@@ -26,6 +26,26 @@ public class Point {
 		return Math.sqrt(dx*dx + dy*dy);
 	}
 	
+	public boolean contains(int x, int y) {
+		return distance(new Point(x, y)) <= 2;
+	}
+	
+	@Override
+	public String toString() {
+//		return String.format("(%s, %s)", x,y);
+		return "(" + x + ", " + y + ")";
+	}
+	
+	@Override
+	public boolean equals(Object o) {
+		if(o instanceof Point) {
+			Point temp = (Point)o;
+			if(this.x == temp.getX() && this.y == temp.getY())
+				return true;
+		}
+		return false;
+	}
+	
 	public int getX() {
 		return x;
 	}

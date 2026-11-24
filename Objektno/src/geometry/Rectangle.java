@@ -30,6 +30,31 @@ public class Rectangle {
 		return 2*(width+height);
 	}
 	
+	public boolean contains(int x, int y) {
+		return (x >= upperLeft.getX() && x <= upperLeft.getX()+width) && (y >= upperLeft.getY() && y<=upperLeft.getY() + height);
+	}
+	
+//	Overloading
+	public boolean contains(Point p) {
+		return contains(p.getX(), p.getY());
+	}
+	
+	@Override
+	public String toString() {
+		return String.format("Upper left: (%s, %s), width: %s, height: %s", upperLeft.getX(), upperLeft.getY(), width , height);
+	}
+	
+	@Override
+	public boolean equals(Object o) {
+		if(o instanceof Rectangle) {
+			Rectangle temp = (Rectangle)o;
+			if(width == temp.getWidth() && height == temp.getHeight()) {
+				return true;
+			}
+		}
+		return false;
+	}
+	
 	public Point getUpperLeft() {
 		return upperLeft;
 	}

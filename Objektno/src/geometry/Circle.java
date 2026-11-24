@@ -2,9 +2,9 @@ package geometry;
 
 public class Circle {
 
-	private int radius;
-	private Point center;
-	private boolean selected;
+	protected int radius;
+	protected Point center;
+	protected boolean selected;
 	
 	public Circle() {
 		
@@ -26,6 +26,31 @@ public class Circle {
 
 	public double circumference() {
 		return 2 * radius * Math.PI;
+	}
+	
+	public boolean contains(int x, int y) {
+		Point click = new Point(x,y);
+		return center.distance(click) <= radius;
+	}
+	
+	public boolean contains(Point p) {
+		return contains(p.getX(), p.getY());
+	}
+	
+	@Override
+	public String toString() {
+		return String.format("Center: (%s, %s), radius: %s", center.getX(), center.getY(), radius);
+	}
+	
+	@Override
+	public boolean equals(Object o) {
+		if(o instanceof Circle) {
+			Circle temp = (Circle)o;
+			if(radius == temp.getRadius()) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	public int getRadius() {
