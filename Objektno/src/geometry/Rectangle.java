@@ -1,11 +1,12 @@
 package geometry;
 
-public class Rectangle {
+import java.awt.Graphics;
+
+public class Rectangle extends Shape{
 
 	private Point upperLeft;
 	private int width;
 	private int height;
-	private boolean selected;
 	
 	public Rectangle() {
 		
@@ -20,6 +21,12 @@ public class Rectangle {
 	public Rectangle(Point upperLeft, int width, int height, boolean selected) {
 		this(upperLeft, width, height);
 		this.selected = selected;
+	}
+	
+	@Override
+	public void draw(Graphics g) {
+		g.drawRect(upperLeft.getX(), upperLeft.getY(), width, height);
+		
 	}
 	
 	public int area() {
@@ -66,10 +73,7 @@ public class Rectangle {
 	public int getHeight() {
 		return height;
 	}
-	
-	public boolean isSelected() {
-		return selected;
-	}
+
 	
 	public void setUpperLeft(Point upperLeft) {
 		this.upperLeft = upperLeft;
@@ -82,10 +86,8 @@ public class Rectangle {
 	public void setHeight(int height) {
 		this.height = height;
 	}
+
 	
-	public void setSelected(boolean selected) {
-		this.selected = selected;
-	}
 	
 	
 	
