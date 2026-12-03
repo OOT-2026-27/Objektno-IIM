@@ -28,6 +28,29 @@ public class Point extends Shape{
 		
 	}
 	
+	@Override
+	public void moveTo(int x, int y) {
+		this.x = x;
+		this.y = y;
+//		Primer
+//		x = 50, y = 50;
+//		moveTo(100,100)
+//		Posle izvrsavanja
+//		x = 100, y = 100
+		
+	}
+
+	@Override
+	public void moveBy(int byX, int byY) {
+		x += byX;
+		y += byY;
+//		Primer
+//		x = 50, y = 50;
+//		moveBy(100,100)
+//		Posle izvrsavanja
+//		x = 150, y = 150
+	}
+	
 	public double distance(Point p) {
 		double dx = x - p.getX();
 		double dy = y - p.getY();
@@ -54,6 +77,17 @@ public class Point extends Shape{
 		return false;
 	}
 	
+	@Override
+	public int compareTo(Shape o) {
+		if(o instanceof Point) {
+			Point temp = (Point)o;
+			Point coordinateStart = new Point(0,0);
+			return (int) (this.distance(coordinateStart) - temp.distance(coordinateStart));
+//			return (int) (temp.distance(coordinateStart) - this.distance(coordinateStart) );
+		}
+		return 0;
+	}
+	
 	public int getX() {
 		return x;
 	}
@@ -69,6 +103,10 @@ public class Point extends Shape{
 	public void setY(int y) {
 		this.y = y;
 	}
+
+	
+
+	
 
 	
 	

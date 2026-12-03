@@ -1,5 +1,8 @@
 package geometry;
 
+import java.util.ArrayList;
+import java.util.Collections;
+
 public class Test {
 
 	public static void main(String[] args) {
@@ -31,16 +34,40 @@ public class Test {
 		l1.setStartPoint(p2);
 		l1.setEndPoint(new Point());
 		
-		System.out.println(l1.getStartPoint());
-		System.out.println(l1.getEndPoint());
-		System.out.println(l1.isSelected());
+//		System.out.println(l1.getStartPoint());
+//		System.out.println(l1.getEndPoint());
+//		System.out.println(l1.isSelected());
 		
-		System.out.println(l1.getStartPoint().getX());
+//		System.out.println(l1.getStartPoint().getX());
 		
 //		startPoint: (100,0), endPoint: (0,0)
-		System.out.println("Duzina linije l1 je: " + l1.length());
+//		System.out.println("Duzina linije l1 je: " + l1.length());
 		
 		
+//		VEZBE 8
+//		Moveable m =  new Moveable();
+//		Moveable m  = new Point();
+//		System.out.println(Moveable.PI);
+		ArrayList<Point> points = new ArrayList<Point>();
+		p1 = new Point(100,100);
+		p2 = new Point(200,200);
+		Point p3 = new Point(300,300);
+		Point p4 = new Point(250,250);
+		points.add(p4);
+		points.add(p2);
+		points.add(p1);
+		points.add(p3);
+		
+		System.out.println("Neuredjena lista tacaka");
+		for(Point p: points) {
+			System.out.println(p);
+		}
+		
+		Collections.sort(points);
+		System.out.println("Uredjena lista tacaka");
+		for(Point p: points) {
+			System.out.println(p);
+		}
 		
 		
 		

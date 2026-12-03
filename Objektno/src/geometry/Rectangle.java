@@ -29,6 +29,18 @@ public class Rectangle extends Shape{
 		
 	}
 	
+	@Override
+	public void moveTo(int x, int y) {
+		upperLeft.moveTo(x, y);
+		
+	}
+
+	@Override
+	public void moveBy(int byX, int byY) {
+		upperLeft.moveBy(byX, byY);
+		
+	}
+	
 	public int area() {
 		return width*height;
 	}
@@ -62,6 +74,15 @@ public class Rectangle extends Shape{
 		return false;
 	}
 	
+	@Override
+	public int compareTo(Shape o) {
+		if(o instanceof Rectangle) {
+			Rectangle temp = (Rectangle)o;
+			return this.area() - temp.area();
+		}
+		return 0;
+	}
+	
 	public Point getUpperLeft() {
 		return upperLeft;
 	}
@@ -86,6 +107,10 @@ public class Rectangle extends Shape{
 	public void setHeight(int height) {
 		this.height = height;
 	}
+
+	
+
+	
 
 	
 	
